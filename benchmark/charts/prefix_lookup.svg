@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+<rect width="100%" height="100%" fill="#FBF7F1"/>
+<text x="86" y="32" font-family="Georgia, serif" font-size="18" fill="#1C1917">Neighborhood prefix, 40 prefixes</text>
+<line x1="86" y1="368" x2="740" y2="368" stroke="#1C1917"/>
+<line x1="86" y1="54" x2="86" y2="368" stroke="#1C1917"/>
+<text x="16" y="66" font-family="Georgia, serif" font-size="11" fill="#5C564E" transform="rotate(-90 16 66)">milliseconds, log scale</text>
+<line x1="82" y1="353.4" x2="86" y2="353.4" stroke="#5C564E"/>
+<text x="78" y="356.4" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">1</text>
+<line x1="82" y1="239.2" x2="86" y2="239.2" stroke="#5C564E"/>
+<text x="78" y="242.2" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">10</text>
+<line x1="82" y1="125.0" x2="86" y2="125.0" stroke="#5C564E"/>
+<text x="78" y="128.0" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">100</text>
+<rect x="113.2" y="335.7" width="46.9" height="32.3" fill="#8A8175"/>
+<rect x="167.8" y="333.5" width="46.9" height="34.5" fill="#E0A106"/>
+<text x="167.8" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">1000</text>
+<rect x="276.8" y="220.3" width="46.9" height="147.7" fill="#8A8175"/>
+<rect x="331.2" y="275.4" width="46.9" height="92.6" fill="#E0A106"/>
+<text x="331.2" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">10000</text>
+<rect x="440.2" y="135.8" width="46.9" height="232.2" fill="#8A8175"/>
+<rect x="494.8" y="200.7" width="46.9" height="167.3" fill="#E0A106"/>
+<text x="494.8" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">50000</text>
+<rect x="603.8" y="66.9" width="46.9" height="301.1" fill="#8A8175"/>
+<rect x="658.2" y="186.3" width="46.9" height="181.7" fill="#E0A106"/>
+<text x="658.2" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">158555</text>
+<rect x="86" y="412" width="12" height="12" fill="#8A8175"/>
+<text x="102" y="422" font-family="Georgia, serif" font-size="12" fill="#1C1917">Brute force</text>
+<rect x="181" y="412" width="12" height="12" fill="#E0A106"/>
+<text x="197" y="422" font-family="Georgia, serif" font-size="12" fill="#1C1917">Trie</text>
+</svg>

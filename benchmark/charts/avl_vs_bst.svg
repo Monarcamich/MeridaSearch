@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+<rect width="100%" height="100%" fill="#FBF7F1"/>
+<text x="86" y="32" font-family="Georgia, serif" font-size="18" fill="#1C1917">Tree height after inserting 0..n-1 in order</text>
+<line x1="86" y1="368" x2="740" y2="368" stroke="#1C1917"/>
+<line x1="86" y1="54" x2="86" y2="368" stroke="#1C1917"/>
+<text x="16" y="66" font-family="Georgia, serif" font-size="11" fill="#5C564E" transform="rotate(-90 16 66)">height in nodes</text>
+<line x1="82" y1="368.0" x2="86" y2="368.0" stroke="#5C564E"/>
+<text x="78" y="371.0" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">0</text>
+<line x1="82" y1="289.5" x2="86" y2="289.5" stroke="#5C564E"/>
+<text x="78" y="292.5" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">2.16e+03</text>
+<line x1="82" y1="211.0" x2="86" y2="211.0" stroke="#5C564E"/>
+<text x="78" y="214.0" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">4.32e+03</text>
+<line x1="82" y1="132.5" x2="86" y2="132.5" stroke="#5C564E"/>
+<text x="78" y="135.5" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">6.48e+03</text>
+<line x1="82" y1="54.0" x2="86" y2="54.0" stroke="#5C564E"/>
+<text x="78" y="57.0" text-anchor="end" font-family="Georgia, serif" font-size="10" fill="#5C564E">8.64e+03</text>
+<rect x="122.3" y="331.7" width="62.5" height="36.3" fill="#8A8175"/>
+<rect x="195.0" y="367.6" width="62.5" height="0.4" fill="#1F6B4A"/>
+<text x="195.0" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">1000</text>
+<rect x="340.3" y="222.6" width="62.5" height="145.4" fill="#8A8175"/>
+<rect x="413.0" y="367.6" width="62.5" height="0.4" fill="#1F6B4A"/>
+<text x="413.0" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">4000</text>
+<rect x="558.3" y="77.3" width="62.5" height="290.7" fill="#8A8175"/>
+<rect x="631.0" y="367.5" width="62.5" height="0.5" fill="#1F6B4A"/>
+<text x="631.0" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#1C1917">8000</text>
+<rect x="86" y="412" width="12" height="12" fill="#8A8175"/>
+<text x="102" y="422" font-family="Georgia, serif" font-size="12" fill="#1C1917">Plain BST</text>
+<rect x="167" y="412" width="12" height="12" fill="#1F6B4A"/>
+<text x="183" y="422" font-family="Georgia, serif" font-size="12" fill="#1C1917">AVL</text>
+</svg>

@@ -1,0 +1,5 @@
+The file `data/CPdescarga.txt` is the national SEPOMEX settlement catalog in the official pipe-separated layout (postal code, neighborhood, type, municipality, state, city, zone).
+
+This copy is the UTF-8 export mirrored by IcaliaLabs/sepomex (`lib/sepomex_db.csv` in that repository). The open-data URL on correosdemexico.gob.mx did not respond when the project was built. The columns match the Correos de México `CPdescarga.txt` layout. The catalog is free to use and is not licensed for resale.
+
+159,591 lines. The loader keeps 158,555 and drops 1,036 exact duplicate rows.

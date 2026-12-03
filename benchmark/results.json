@@ -1,0 +1,188 @@
+{
+  "catalog": "/Users/raularellano/Library/CloudStorage/OneDrive-Personal/Documentos/UPY/UPY_4th_RAAG/Data Structures/FInal_Project_Data_Structures/data/CPdescarga.txt",
+  "query_count": 40,
+  "loads": [
+    {
+      "n": 1000,
+      "build_s": 0.052,
+      "peak_bytes": 57762104,
+      "queries": 40,
+      "exact_hash_s": 6.0292077250778675e-05,
+      "exact_brute_s": 0.0011161250295117497,
+      "exact_dict_s": 7.834052667021751e-06,
+      "range_avl_s": 0.00011825002729892731,
+      "range_brute_s": 0.0012612090213224292,
+      "prefix_trie_s": 0.0014925000723451376,
+      "prefix_brute_s": 0.001426790957339108,
+      "avl_height": 10,
+      "unique_cp": 723,
+      "longest_chain": 3,
+      "municipalities": 11,
+      "build_s_traced": 0.3280992499785498
+    },
+    {
+      "n": 10000,
+      "build_s": 0.277,
+      "peak_bytes": 65363219,
+      "queries": 40,
+      "exact_hash_s": 9.14169941097498e-05,
+      "exact_brute_s": 0.011267832946032286,
+      "exact_dict_s": 1.225003506988287e-05,
+      "range_avl_s": 0.0003047920763492584,
+      "range_brute_s": 0.012332792044617236,
+      "prefix_trie_s": 0.004813042003661394,
+      "prefix_brute_s": 0.01463920809328556,
+      "avl_height": 12,
+      "unique_cp": 3003,
+      "longest_chain": 3,
+      "municipalities": 69,
+      "build_s_traced": 1.9887600829824805
+    },
+    {
+      "n": 50000,
+      "build_s": 1.263,
+      "peak_bytes": 142445388,
+      "queries": 40,
+      "exact_hash_s": 0.0001335000852122903,
+      "exact_brute_s": 0.057953375042416155,
+      "exact_dict_s": 2.9374961741268635e-05,
+      "range_avl_s": 0.0006940000457689166,
+      "range_brute_s": 0.06284512497950345,
+      "prefix_trie_s": 0.02174083306454122,
+      "prefix_brute_s": 0.08041033300105482,
+      "avl_height": 14,
+      "unique_cp": 8339,
+      "longest_chain": 3,
+      "municipalities": 372,
+      "build_s_traced": 8.50404150004033
+    },
+    {
+      "n": 158555,
+      "build_s": 4.11,
+      "peak_bytes": 416789210,
+      "queries": 40,
+      "exact_hash_s": 0.00012654205784201622,
+      "exact_brute_s": 0.19420170807279646,
+      "exact_dict_s": 2.7582980692386627e-05,
+      "range_avl_s": 0.000629125046543777,
+      "range_brute_s": 0.20263166702352464,
+      "prefix_trie_s": 0.029030708014033735,
+      "prefix_brute_s": 0.3224268750054762,
+      "avl_height": 15,
+      "unique_cp": 31856,
+      "longest_chain": 3,
+      "municipalities": 2478,
+      "build_s_traced": 28.031655041966587
+    }
+  ],
+  "sorts": [
+    {
+      "n": 1000,
+      "insertion_s": 0.0024267499102279544,
+      "merge_s": 0.0011372920125722885,
+      "heap_s": 0.0018895829562097788,
+      "timsort_s": 0.000206290977075696
+    },
+    {
+      "n": 4000,
+      "insertion_s": 0.28546316700521857,
+      "merge_s": 0.004824417061172426,
+      "heap_s": 0.009226499940268695,
+      "timsort_s": 0.000997709110379219
+    },
+    {
+      "n": 8000,
+      "insertion_s": 1.0036632909905165,
+      "merge_s": 0.009905457962304354,
+      "heap_s": 0.01975237496662885,
+      "timsort_s": 0.0019695409573614597
+    },
+    {
+      "n": 10000,
+      "merge_s": 0.01285695901606232,
+      "heap_s": 0.025924874935299158,
+      "timsort_s": 0.0022100000642240047
+    },
+    {
+      "n": 50000,
+      "merge_s": 0.07595529209356755,
+      "heap_s": 0.204305374994874,
+      "timsort_s": 0.01139816700015217
+    },
+    {
+      "n": 158555,
+      "merge_s": 0.27372904191724956,
+      "heap_s": 0.7305214999942109,
+      "timsort_s": 0.044043834088370204
+    }
+  ],
+  "balance": [
+    {
+      "n": 1000,
+      "order": "sorted",
+      "bst_seconds": 0.01008416700642556,
+      "avl_seconds": 0.002263333066366613,
+      "bst_height": 1000,
+      "avl_height": 10,
+      "avl_max_balance": 1
+    },
+    {
+      "n": 4000,
+      "order": "sorted",
+      "bst_seconds": 0.16974425001535565,
+      "avl_seconds": 0.010003292001783848,
+      "bst_height": 4000,
+      "avl_height": 12,
+      "avl_max_balance": 1
+    },
+    {
+      "n": 8000,
+      "order": "sorted",
+      "bst_seconds": 0.6134077500319108,
+      "avl_seconds": 0.02162120898719877,
+      "bst_height": 8000,
+      "avl_height": 13,
+      "avl_max_balance": 1
+    },
+    {
+      "n": 8000,
+      "order": "random",
+      "bst_seconds": 0.005222667008638382,
+      "avl_seconds": 0.03197733289562166,
+      "bst_height": 33,
+      "avl_height": 16,
+      "avl_max_balance": 1
+    }
+  ],
+  "lru": {
+    "lookups": 2000,
+    "capacity": 64,
+    "hits": 1762,
+    "misses": 238,
+    "hit_rate": 0.881,
+    "cached_path_s": 0.015954083995893598,
+    "trie_direct_s": 0.0681688329204917
+  },
+  "full_stats": {
+    "rows": 158555,
+    "unique_cp": 31856,
+    "avl_nodes": 31856,
+    "avl_height": 15,
+    "trie_words": 158555,
+    "municipalities": 2478,
+    "graph_nodes": 3431,
+    "graph_edges": 3860,
+    "longest_chain": 3,
+    "hash_capacity": 524288,
+    "cache_hit_rate": 0.881,
+    "skipped": 1036,
+    "duplicates": 1036
+  },
+  "measurement_notes": {
+    "build_s": "Wall-clock seconds to load and index, without tracemalloc.",
+    "build_s_traced": "Same work under tracemalloc. The tracer inflates this clock; do not quote it as the product build time.",
+    "peak_bytes": "tracemalloc peak during the traced load, including the tracer's own bookkeeping.",
+    "full_rss_mb": 474.2,
+    "full_rss_note": "macOS ru_maxrss after one fresh load of the full catalog."
+  }
+}

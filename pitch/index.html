@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MéridaSearch — pitch</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #141210; color: #fbf7f1; font-family: Georgia, "Times New Roman", serif; }
+  .deck { height: 100%; }
+  .slide { display: none; height: 100%; padding: 7vh 8vw 8vh; }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  .kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #e7a15a; margin-bottom: 1.2rem; }
+  h1 { font-size: clamp(40px, 5.6vw, 78px); line-height: 0.98; font-weight: 500; margin: 0 0 1rem; letter-spacing: -0.03em; }
+  .big { font-size: clamp(64px, 10vw, 140px); line-height: 0.9; color: #f2c14e; margin: 0; letter-spacing: -0.04em; }
+  p { font-size: clamp(18px, 2vw, 26px); line-height: 1.35; max-width: 28em; margin: 0.6rem 0 0; color: #f3ece3; }
+  .sub { color: #c8bfb4; font-size: clamp(16px, 1.6vw, 22px); max-width: 40em; }
+  ul { margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; }
+  li { margin: 0.25rem 0; }
+  .who { position: absolute; bottom: 4vh; left: 8vw; color: #8d8378; font-size: 14px; }
+  .count { position: absolute; bottom: 4vh; right: 8vw; color: #8d8378; font-size: 14px; }
+  .notes { display: none; position: absolute; left: 8vw; right: 8vw; bottom: 9vh; background: #2a241e; color: #fbf7f1; padding: 12px 16px; font-family: "Iowan Old Style", Georgia, serif; font-size: 15px; line-height: 1.35; }
+  body.show-notes .notes { display: block; }
+  img.chart { width: min(720px, 70vw); background: #fbf7f1; margin-top: 1rem; }
+  .slide { position: relative; }
+  @page { size: 297mm 167mm; margin: 0; }
+  @media print {
+    html, body { height: auto; background: #141210; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .deck { height: auto; }
+    .slide, .slide.active {
+      display: flex !important; flex-direction: column; justify-content: center;
+      height: 100vh; min-height: 100vh; padding: 7vh 8vw 8vh;
+      page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .notes, .count { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <div class="kicker">Equipo 11 · MéridaSearch</div>
+  <h1>Every query reads all 159,591 rows.</h1>
+  <p>That is the system the investors just watched. It is correct. It is also a scan.</p>
+  <div class="who">Raúl</div>
+  <aside class="notes">Raúl: Correos publica 159,591 asentamientos. El sistema de hoy, para cada pregunta, empieza en la primera fila y lee hasta el final. La respuesta es correcta. Lo que vieron los inversionistas es que es un escaneo. No cambiamos el catálogo. Quitamos el escaneo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">The product</div>
+  <h1>One question, one structure.</h1>
+  <ul>
+    <li>Exact code → hash table</li>
+    <li>A range of codes → AVL tree</li>
+    <li>The start of a name → trie</li>
+  </ul>
+  <p class="sub">Plus a heap for the top municipalities, a graph of routing zones, and undo.</p>
+  <div class="who">Steven</div>
+  <aside class="notes">Steven: No escribimos un ciclo más rápido. Un código exacto es una tabla hash. Un rango es un AVL. El inicio de un nombre es un trie. Después hay un heap, un grafo de zonas postales y una pila para deshacer la consulta.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Exact lookup · full catalog · 40 queries</div>
+  <p class="big">1,500×</p>
+  <p>0.13 ms in our hash table. 194 ms reading every row. Longest collision chain: 3.</p>
+  <div class="who">Yanek</div>
+  <aside class="notes">Yanek: Cuarenta búsquedas exactas. Nuestra tabla, 0.13 ms. El escaneo, 194 ms. Unas mil quinientas veces. Hash propio, FNV-1a, encadenamiento separado. 31,856 códigos, cadena más larga de 3. El dict de Python es más rápido, unas cinco veces, porque está en C. Lo que había que vencer es el escaneo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">The file arrives sorted</div>
+  <p class="big">height 15</p>
+  <p>not height 158,555. A plain BST on this file becomes a linked list. The AVL rotates.</p>
+  <div class="who">Steven</div>
+  <aside class="notes">Steven: El archivo ya viene ordenado. Un BST simple con 8,000 llaves tiene altura 8,000 y tardó 0.61 s. El AVL tiene altura 13 y tardó 0.022 s. En el catálogo real el AVL mide 15. Si las llaves llegaran revueltas, el BST bastaría. Este archivo no llega revuelto.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">From Mérida</div>
+  <h1>Two hops, fifteen municipalities.</h1>
+  <p>Kanasín, Conkal, Hunucmá. Umán is one shared zone away, postal cost 2.</p>
+  <p class="sub">An edge is a routing zone, not a road. The weight is the hole in the numbering.</p>
+  <div class="who">Raúl</div>
+  <aside class="notes">Raúl: Un municipio se conecta a cada zona de tres dígitos donde tiene asentamientos. Peso 1. Las zonas se conectan sobre la línea de numeración, y el peso es el hueco entre prefijos. BFS cuenta entregas. Dijkstra suma los huecos. A dos saltos de Mérida hay 15 municipios: Kanasín, Conkal, Hunucmá. De Mérida a Umán, zona 973, costo 2. Eso no son kilómetros.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Forty queries · log scale</div>
+  <img class="chart" src="../benchmark/charts/exact_lookup.svg" alt="Exact lookup chart">
+  <div class="who">Yanek</div>
+  <aside class="notes">Yanek: La barra gris crece con el archivo. La terracota no. La azul es el diccionario de Python: el techo, no el rival. El AVL es unas 320 veces el escaneo. Los prefijos, 11 veces. Con mil filas el trie todavía no gana. Lo medimos y no lo escondemos.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">What we will not claim</div>
+  <ul>
+    <li>We do not beat CPython's dict or Timsort on constants.</li>
+    <li>Postal distance is not a map.</li>
+    <li>The cache hits 88% when the same names repeat. It is wasted on a hash lookup.</li>
+  </ul>
+  <div class="who">Steven · Yanek · Raúl</div>
+  <aside class="notes">Steven: no le ganamos a C en las constantes. Yanek: la distancia postal no es un mapa. Raúl: la caché pegó 88% cuando se repiten los mismos nombres, unas cuatro veces más rápido. Delante de la tabla hash no ayuda, porque esa consulta ya es O(1).</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">The ask</div>
+  <h1>Stop scanning.</h1>
+  <p>Four seconds to index the country. Then the query is the structure.</p>
+  <p class="sub">Demo next. 97000, then Mérida.</p>
+  <div class="who">Raúl · Steven al teclado</div>
+  <aside class="notes">Raúl: Cuatro segundos para indexar el país. Después, la consulta es la estructura. Steven opera la demo. Si llega un archivo sorpresa: python3 surprise.py, leer la primera fila conservada, y si hace falta editar DEFAULT_COLUMNS.</aside>
+</section>
+
+</div>
+<div class="count" id="count">1 / 8</div>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+let index = 0;
+function show(next) {
+  index = Math.max(0, Math.min(slides.length - 1, next));
+  slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+  document.getElementById("count").textContent = (index + 1) + " / " + slides.length;
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") show(index + 1);
+  if (event.key === "ArrowLeft" || event.key === "PageUp") show(index - 1);
+  if (event.key === "n" || event.key === "N") document.body.classList.toggle("show-notes");
+});
+document.addEventListener("click", (event) => {
+  show(event.clientX > window.innerWidth / 2 ? index + 1 : index - 1);
+});
+</script>
+</body>
+</html>

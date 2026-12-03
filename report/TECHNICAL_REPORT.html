@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MéridaSearch — technical report</title>
+<style>
+  @page { size: letter; margin: 1.35cm 1.45cm; }
+  * { box-sizing: border-box; }
+  html { background: #fff; color-scheme: light; }
+  body { margin: 0; background: #fff; color: #1c1917; font: 10.4pt/1.38 Georgia, "Times New Roman", serif; }
+  h1 { font-size: 18pt; margin: 0 0 0.1em; letter-spacing: -0.02em; }
+  h2 { font-size: 12pt; margin: 0.85em 0 0.25em; page-break-after: avoid; }
+  p { margin: 0.35em 0; }
+  .meta { color: #5c564e; font-size: 10pt; margin-bottom: 0.6em; }
+  table { width: 100%; border-collapse: collapse; margin: 0.4em 0 0.6em; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border-bottom: 1px solid #e4ddd2; padding: 3px 6px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; background: #f6f1e8; }
+  img { width: 100%; max-height: 210px; object-fit: contain; object-position: left center; margin: 0.15em 0 0.35em; }
+  figcaption { font-size: 8.5pt; color: #5c564e; margin: -0.3em 0 0.6em; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  code { font-family: "SF Mono", ui-monospace, monospace; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>MéridaSearch</h1>
+  <p class="meta">Technical report · Data Structures · Equipo 11 · Raúl Antonio Arellano González, Steven Izquierdo Mendoza, Yanek Cardenas Celis</p>
+  <p>Yucatán Data Labs scans all 159,591 rows of the Correos de México catalog for every question. MéridaSearch keeps the same rows in an array we wrote, then answers each question with a structure whose shape matches the question. Exact codes go to a hash table, ranges go to an AVL tree, and neighborhood prefixes go to a trie. On the full catalog, forty exact lookups take 0.13 ms in the hash table and 194 ms in the scan: about 1,500 times faster. Building every index takes 4.1 seconds.</p>
+
+  <h2>Design</h2>
+  <p>The file is pipe-separated and already ordered by postal code. We keep 158,555 rows and drop 1,036 exact duplicates (same code, normalized neighborhood, and municipality). A Python list is only the memory behind our array, our hash buckets, and our heap. Growth, chaining, rotations, and heap order are ours. <code>dict</code>, <code>heapq</code>, and <code>sorted</code> are used in the benchmark file and nowhere in the engine.</p>
+  <p><strong>Hash table, separate chaining.</strong> The hash is FNV-1a for text, not Python's randomized <code>hash()</code>, so a collision is something we can explain. The bucket array doubles when the load factor passes 0.75. One code maps to many neighborhoods, so the value is a small array of row ids. On the full file the table holds 31,856 codes. The longest chain is 3.</p>
+  <p><strong>AVL, not a plain BST, for ranges.</strong> Inserting this file into a plain BST builds a linked list, because the keys arrive sorted. At 8,000 sorted keys the plain tree has height 8,000 and takes 0.61 s to build. The AVL tree has height 13 and takes 0.022 s. On the real catalog the AVL holds those 31,856 codes at height 15, which is what log<sub>2</sub>(31856) already asks for. The plain BST is still in the repository; it is the measurement, not the product index. Insert and search on it are iterative so a degenerate tree does not blow the call stack.</p>
+  <p><strong>Trie.</strong> Each node is an array of 37 children: space, then A–Z, then digits. Names are stored without accents, so "Mérida" and "merida" are one path. A prefix walk is proportional to the prefix plus the number of hits, not to the catalog.</p>
+</section>
+
+<section class="page">
+  <h2>The other three modules</h2>
+  <p><strong>Sorting.</strong> One comparator: state, then municipality, then neighborhood, then code. State is part of the key because "Centro" is a municipality in more than one state. Insertion sort is the quadratic algorithm and it is stable. Merge sort is divide-and-conquer and stable, because a tie keeps the left half. Heap sort is the in-place heap algorithm and it is not stable. Top-k is a heap of size k: the root is the worst of the current winners, and a better municipality replaces it. That is O(n log k) over 2,478 municipalities.</p>
+  <p><strong>Graph.</strong> A node is either a municipality or a 3-digit routing zone (the first three digits of the postal code). A municipality is linked to every zone where it has settlements, with weight 1: one handoff into a zone the local office already serves. Zones sit on the national numbering line. Each zone is linked to the next zone that actually occurs, and the weight is the gap between the prefixes. A hole in the numbering is expensive; a consecutive pair costs 1. Weights are positive, which is the condition Dijkstra needs. BFS ignores weights and answers "who can a courier reach in N handoffs?" From a municipality, one hop is its zones and two hops are the other municipalities in those zones. On the real file, two hops from Mérida reaches 15 other municipalities, including Kanasín, Conkal, and Hunucmá. The path from Mérida to Umán is Mérida → zone 973 → Umán, cost 2, because Mérida already has settlements in 973.</p>
+  <p><strong>History.</strong> The catalog is read-only, so undo does not roll back a write. It is a stack of the queries already run, and redo is the second stack. A new query clears redo. The batch queue is a linked queue: analysts line work up and we run it in order. Both ends are O(1).</p>
+  <p><strong>LRU.</strong> The cache is the hash table plus a doubly linked list with sentinel nodes. The map finds the query; the list remembers which one is coldest. We put it in front of prefix queries, which are the expensive ones. Exact lookup is already O(1), so a cache in front of the hash table would only add overhead.</p>
+
+  <h2>Complexity</h2>
+  <table>
+    <tr><th>Operation</th><th>Structure</th><th>Cost</th></tr>
+    <tr><td>Exact code</td><td>Chained hash</td><td>O(1) average, O(n) if one chain holds everything</td></tr>
+    <tr><td>Exact code</td><td>Scan</td><td>O(n)</td></tr>
+    <tr><td>Range of codes</td><td>AVL</td><td>O(log n + k)</td></tr>
+    <tr><td>Range, sorted insert</td><td>Plain BST</td><td>O(n) to build, O(n) to search</td></tr>
+    <tr><td>Prefix</td><td>Trie</td><td>O(length + k)</td></tr>
+    <tr><td>Insertion / merge / heap sort</td><td>Three families</td><td>O(n²) / O(n log n) / O(n log n)</td></tr>
+    <tr><td>Top-k</td><td>Heap of size k</td><td>O(n log k)</td></tr>
+    <tr><td>Within N hops</td><td>BFS</td><td>O(vertices + edges touched)</td></tr>
+    <tr><td>Cheapest path</td><td>Dijkstra, binary heap</td><td>O((V + E) log V)</td></tr>
+    <tr><td>Undo, enqueue, LRU get</td><td>Stack, queue, hash + list</td><td>O(1) expected</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>How the benchmark was run</h2>
+  <p>Sizes are the first 1,000, 10,000, and 50,000 kept rows, then the full 158,555. The file is ordered by postal code, so the small samples are the start of the catalog, not a random draw of Mexico. Each query time is forty queries drawn with seed 7. Ranges are an existing code plus 40. Prefixes are the first six characters of a real neighborhood name. Every index result was checked against the scan by count and by the sum of row ids, so a fast wrong answer would have stopped the run. Build times below are without a memory tracer. A traced run inflated the full build from 4.1 s to 28 s; that 28 s is not the product.</p>
+  <table>
+    <tr><th>n</th><th>Build</th><th>Hash</th><th>Scan</th><th>dict</th><th>AVL</th><th>Scan</th><th>Trie</th><th>Scan</th></tr>
+    <tr><td>1,000</td><td>0.05 s</td><td>0.06</td><td>1.12</td><td>0.008</td><td>0.12</td><td>1.26</td><td>1.49</td><td>1.43</td></tr>
+    <tr><td>10,000</td><td>0.28 s</td><td>0.09</td><td>11.3</td><td>0.012</td><td>0.31</td><td>12.3</td><td>4.81</td><td>14.6</td></tr>
+    <tr><td>50,000</td><td>1.26 s</td><td>0.13</td><td>58.0</td><td>0.029</td><td>0.69</td><td>62.8</td><td>21.7</td><td>80.4</td></tr>
+    <tr><td>158,555</td><td>4.11 s</td><td>0.13</td><td>194</td><td>0.028</td><td>0.63</td><td>203</td><td>29.0</td><td>322</td></tr>
+  </table>
+  <p>Query columns are milliseconds for forty queries. At full size the hash table is about 1,500× the scan and about 4.6× slower than CPython's dict. We do not claim to beat a hash table written in C. We claim the scan is the wrong tool, and our table is in the same range as the library one. The AVL range is about 320× the scan. The trie is 11× the scan on the full file, and at 1,000 rows it is slightly slower than the scan: the walk costs more than reading a short array. The index pays for itself as n grows, which is the whole pitch.</p>
+  <figure>
+    <img src="../benchmark/charts/exact_lookup.svg" alt="Exact lookup, log scale">
+    <figcaption>Figure 1. Forty exact lookups. Log scale, so the hash table and dict remain visible next to the scan.</figcaption>
+  </figure>
+</section>
+
+<section class="page">
+  <figure>
+    <img src="../benchmark/charts/range_lookup.svg" alt="Range queries">
+    <figcaption>Figure 2. Forty ranges of width 40. The AVL bar stays under a millisecond.</figcaption>
+  </figure>
+  <figure>
+    <img src="../benchmark/charts/prefix_lookup.svg" alt="Prefix queries">
+    <figcaption>Figure 3. Forty neighborhood prefixes. The trie wins once the catalog leaves the first thousand rows.</figcaption>
+  </figure>
+  <h2>Sorting and the sorted-input trap</h2>
+  <p>Sorts compare precomputed keys, so the clock is the algorithm and not repeated string reads. Insertion sort at 8,000 rows takes 1.00 s. Merge sort on the same rows takes 0.010 s. From 4,000 to 8,000 rows, insertion grew 3.5× while n doubled; n² predicts 4×. We did not run insertion on 158,555 rows. The same ratio puts it near 400 seconds, against 0.27 s for merge sort. Heap sort is also n log n (0.73 s on the full file) and slower than merge sort here because the sift is pure Python. CPython's Timsort, the library baseline, finishes the full file in 0.044 s. The family gap is the result that matters: quadratic versus n log n. The constant-factor gap with C is a limitation, not a surprise.</p>
+  <table>
+    <tr><th>n</th><th>Insertion</th><th>Merge</th><th>Heap</th><th>Timsort</th><th>BST height</th><th>AVL height</th></tr>
+    <tr><td>1,000</td><td>0.002 s</td><td>0.001 s</td><td>0.002 s</td><td>0.0002 s</td><td>1,000</td><td>10</td></tr>
+    <tr><td>4,000</td><td>0.285 s</td><td>0.005 s</td><td>0.009 s</td><td>0.001 s</td><td>4,000</td><td>12</td></tr>
+    <tr><td>8,000</td><td>1.004 s</td><td>0.010 s</td><td>0.020 s</td><td>0.002 s</td><td>8,000</td><td>13</td></tr>
+    <tr><td>158,555</td><td>—</td><td>0.274 s</td><td>0.731 s</td><td>0.044 s</td><td>would be n</td><td>15</td></tr>
+  </table>
+  <p>The right half of the table is a different experiment: insert the keys 0…n−1 in order. On random order the same 8,000 keys give a plain BST of height 33, built in 0.005 s, while the AVL is height 16 and slower to build (0.032 s) because of the rotations. AVL is the right default for this product because the catalog arrives sorted. It is not free when the input is already shuffled.</p>
+</section>
+
+<section class="page">
+  <figure>
+    <img src="../benchmark/charts/avl_vs_bst.svg" alt="BST versus AVL height">
+    <figcaption>Figure 4. Height after inserting a sorted sequence. The plain BST is a line. The AVL stays near log n.</figcaption>
+  </figure>
+  <figure>
+    <img src="../benchmark/charts/sorts.svg" alt="Sort times">
+    <figcaption>Figure 5. Sort time, log scale. Insertion is omitted past 8,000 rows; the curve is already quadratic.</figcaption>
+  </figure>
+  <h2>Cache, memory, limits</h2>
+  <p>Two thousand prefix queries, 85% of them repeating a hot set of 30 prefixes, cache of 64 entries: 1,762 hits and 238 misses, hit rate 88.1%. The cached path took 16.0 ms and the trie alone took 68.2 ms, about 4.3×. That is the workload where the cache earns its place. A receptionist types the same neighborhood twice.</p>
+  <p>A fresh process that loads the full catalog peaks at about 474 MB resident. Tracemalloc reported 397 MB of traced allocations on an earlier run; the tracer's own tables are inside that number. The trie is the bulky structure: one node object per stored character. We would compact suffixes, or store the child array only for nodes that branch, before putting this on a small server.</p>
+  <p>Other limits, said plainly. Postal distance is not kilometers and not a road. Two municipalities can be numerically adjacent and geographically far, or the reverse. "Top municipality" means the most named settlements, not the largest population: Hermosillo leads with 2,070 rows. The trie loses to a scan at n = 1,000. We drop duplicate rows instead of merging them. An Excel or XML mystery file is rejected until someone exports text; the column map is one dictionary, <code>DEFAULT_COLUMNS</code>, and that is the piece we edit in the twenty-minute round. There is no edit-distance search. We spent the booster on the AVL comparison and the measured LRU, which the brief asked us to choose at least one of.</p>
+</section>
+
+<section class="page">
+  <h2>What we would do next</h2>
+  <p>Ship the AVL and the hash table as they are. They are the product. Add edit distance only as a fallback when the trie returns nothing, pruned by the prefix we could still match, so a typo does not become a scan. Replace the postal-number gap with a real distance if the panel wants geography; the graph code does not care what the weight means, as long as it stays non-negative. Persist the hash buckets and the AVL to disk so a restart does not pay 4 seconds and 474 MB again. That is the file-based index from the brief, and we did not build it.</p>
+  <p>For the surprise file we will not rewrite the engine. We will read the rejection counts, look at the first kept row, and move <code>DEFAULT_COLUMNS</code> if the fields shifted. Bad codes are counted and skipped. They are not guessed. That is a decision: a silent fix would hide the dirty data the panel is trying to show us.</p>
+  <h2>Reproducing the numbers</h2>
+  <p><code>python3 -m unittest discover -s tests -t .</code> runs 32 tests with no data file. <code>python3 benchmark/run_benchmark.py</code> rewrites <code>benchmark/results.json</code> and the charts. Query times move a little between machines; the ratios should not. The catalog is <code>data/CPdescarga.txt</code>, described in <code>data/SOURCE.txt</code>.</p>
+</section>
+
+</body>
+</html>

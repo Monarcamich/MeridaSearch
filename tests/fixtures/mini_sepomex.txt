@@ -1,0 +1,10 @@
+97000|Centro|Colonia|Mérida|Yucatán|Mérida|97001|31|97001||09|050|0001|Urbano|01
+97000|Santa Ana|Colonia|Mérida|Yucatán|Mérida|97001|31|97001||09|050|0002|Urbano|01
+97070|Francisco de Montejo|Fraccionamiento|Mérida|Yucatán|Mérida|97070|31|97070||21|050|0003|Urbano|01
+97320|Umán Centro|Colonia|Umán|Yucatán|Umán|97320|31|97320||09|102|0001|Urbano|01
+97200|Caucel|Colonia|Mérida|Yucatán|Mérida|97200|31|97200||09|050|0004|Urbano|01
+86000|Villahermosa Centro|Colonia|Centro|Tabasco|Villahermosa|86012|27|86012||09|004|0002|Urbano|02
+86010|La Pigua|Fraccionamiento|Centro|Tabasco|Villahermosa|86021|27|86021||21|004|0010|Urbano|02
+20000|Aguascalientes Centro|Colonia|Aguascalientes|Aguascalientes|Aguascalientes|20000|01|20000||09|001|0001|Urbano|01
+01000|San Ángel|Colonia|Álvaro Obregón|Ciudad de México|Ciudad de México|01001|09|01001||09|010|0001|Urbano|01
+01010|San Ángel Inn|Colonia|Álvaro Obregón|Ciudad de México|Ciudad de México|01001|09|01001||09|010|0002|Urbano|01
